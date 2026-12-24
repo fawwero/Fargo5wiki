@@ -1,0 +1,998 @@
+:root {
+  /* Authentic Terraria Journey's End Night-Sky & Inventory Palette */
+  --sky-top: #070b18;
+  --sky-mid: #101933;
+  --sky-low: #172342;
+  --panel-bg: rgba(18, 26, 48, 0.92);
+  --panel-deep: rgba(10, 15, 29, 0.94);
+  --panel-elev: rgba(25, 36, 66, 0.95);
+  --slot-bg: #1e2a4d;
+  --slot-bg-dark: #131b33;
+  --slot-border: #3d5691;
+  --slot-border-hi: #6c8ed6;
+  --gold: #f2c15a;
+  --gold-dim: #9e792d;
+  --cyan-et: #4ce8f5;
+  --pink-maso: #ff4f82;
+  --calamity: #ff6e4a;
+  --emerald: #5ee69c;
+  --text: #f0f4ff;
+  --text-soft: #b2c2e0;
+  --text-mute: #7488b0;
+
+  /* Terraria Rarity Colors */
+  --r-white: #ffffff;
+  --r-blue: #9696ff;
+  --r-green: #96ff96;
+  --r-orange: #ffc896;
+  --r-lightred: #ff9696;
+  --r-pink: #ff96ff;
+  --r-lightpurple: #d2a0ff;
+  --r-lime: #96ff0a;
+  --r-yellow: #ffff0a;
+  --r-cyan: #05c8ff;
+  --r-red: #ff2864;
+  --r-purple: #b428ff;
+  --r-turquoise: #00ffc8;
+  --r-gold: #ffe066;
+  --r-calamity: #ff7352;
+  --r-rainbow: #56f0ff;
+
+  --font-display: 'Silkscreen', 'JetBrains Mono', monospace;
+  --font-body: 'Exo 2', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  --terraria-panel:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.55),
+    0 12px 32px rgba(0, 0, 0, 0.52);
+  --terraria-slot:
+    inset 0 2px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-body);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 100%) fixed;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Layered Terraria Night Atmosphere */
+.sky-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(2px 2px at 12% 18%, rgba(255,255,255,0.65), transparent),
+    radial-gradient(1.5px 1.5px at 28% 8%, rgba(160,220,255,0.6), transparent),
+    radial-gradient(2px 2px at 45% 24%, rgba(255,235,170,0.55), transparent),
+    radial-gradient(1.5px 1.5px at 63% 12%, rgba(255,255,255,0.5), transparent),
+    radial-gradient(2px 2px at 78% 28%, rgba(120,245,255,0.55), transparent),
+    radial-gradient(1.5px 1.5px at 91% 14%, rgba(255,200,220,0.5), transparent),
+    radial-gradient(1.5px 1.5px at 22% 48%, rgba(255,255,255,0.35), transparent),
+    radial-gradient(2px 2px at 84% 58%, rgba(255,220,140,0.35), transparent);
+}
+
+.sky-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(700px 360px at 18% 0%, rgba(76, 232, 245, 0.10), transparent 70%),
+    radial-gradient(620px 340px at 86% 6%, rgba(255, 79, 130, 0.09), transparent 70%),
+    radial-gradient(900px 420px at 50% 100%, rgba(242, 193, 90, 0.07), transparent 72%);
+}
+
+/* Custom pixel scrollbars */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #0a0f1d; }
+::-webkit-scrollbar-thumb { background: #334a7e; border: 2px solid #0a0f1d; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+
+header, section, main, footer { position: relative; z-index: 1; }
+
+/* ===== TOP APP BAR ===== */
+.topbar {
+  background: linear-gradient(180deg, rgba(16, 23, 44, 0.98), rgba(11, 16, 31, 0.96));
+  border-bottom: 2px solid var(--slot-border);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+.topbar-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #fff;
+  margin-right: auto;
+}
+
+.brand-crest {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2a3e70 0%, #16213d 100%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 18px rgba(242, 193, 90, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--gold);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  display: block;
+  line-height: 1.1;
+}
+
+.brand-title span { color: var(--gold); }
+
+.brand-meta {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-mute);
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 2px solid transparent;
+  background: rgba(30, 42, 77, 0.45);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nav-tab:hover {
+  color: #fff;
+  border-color: var(--slot-border);
+  background: var(--slot-bg);
+}
+
+.nav-tab.active {
+  color: #fff;
+  background: linear-gradient(180deg, #324980, #203057);
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(242, 193, 90, 0.25);
+}
+
+/* Categorized Global Search */
+.global-search {
+  position: relative;
+  width: 280px;
+}
+
+.global-search input {
+  width: 100%;
+  padding: 9px 13px 9px 34px;
+  border-radius: 7px;
+  border: 2px solid var(--slot-border);
+  background: #0a1020;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.global-search::before {
+  content: "⌕";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-52%);
+  color: var(--text-mute);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.global-search input:focus {
+  border-color: var(--cyan-et);
+  box-shadow: 0 0 14px rgba(76, 232, 245, 0.25);
+}
+
+.search-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 400px;
+  max-width: 92vw;
+  max-height: 460px;
+  overflow-y: auto;
+  background: #10172b;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  z-index: 90;
+}
+
+.search-cat-head {
+  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  color: var(--gold);
+  background: #0b1020;
+  border-bottom: 1px solid rgba(61, 86, 145, 0.4);
+  letter-spacing: 0.05em;
+}
+
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(61, 86, 145, 0.2);
+}
+
+.search-row:hover { background: var(--slot-bg); }
+
+.search-row-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  background: #0b1121;
+  border: 1px solid var(--slot-border);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.search-row-icon img { width: 26px; height: 26px; object-fit: contain; image-rendering: pixelated; }
+
+.search-row-text { display: flex; flex-direction: column; min-width: 0; }
+.search-row-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-row-sub { font-size: 11px; color: var(--text-mute); }
+
+/* ===== STICKY LOADOUT SWITCHER ===== */
+.switcher-bar {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background: rgba(12, 18, 35, 0.96);
+  border-bottom: 2px solid var(--slot-border);
+  backdrop-filter: blur(12px);
+}
+
+.switcher-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 9px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sw-group { display: flex; flex-direction: column; gap: 3px; }
+.sw-label { font-family: var(--font-display); font-size: 9.5px; color: var(--text-mute); letter-spacing: 0.06em; }
+
+.sw-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+
+.sw-pill {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--slot-border);
+  background: var(--slot-bg-dark);
+  color: var(--text-soft);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sw-pill:hover { color: #fff; background: var(--slot-bg); border-color: var(--slot-border-hi); }
+
+.sw-pill.active {
+  color: #fff;
+  background: linear-gradient(180deg, #324a82, #21325c);
+  border-color: var(--gold);
+  box-shadow: 0 0 10px rgba(242, 193, 90, 0.3);
+}
+
+.sw-pill.et.active {
+  border-color: var(--cyan-et);
+  box-shadow: 0 0 12px rgba(76, 232, 245, 0.38);
+  color: #defcff;
+}
+
+.sw-pill.maso.active {
+  border-color: var(--pink-maso);
+  background: linear-gradient(180deg, #63203d, #3e1225);
+  box-shadow: 0 0 14px rgba(255, 79, 130, 0.45);
+  color: #ffe0ea;
+}
+
+.slot-badge {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #24345c, #151f38);
+  border: 2px solid var(--gold);
+  box-shadow: var(--terraria-panel);
+}
+
+.slot-badge.maso {
+  border-color: var(--pink-maso);
+  box-shadow: 0 0 16px rgba(255, 79, 130, 0.38);
+}
+
+.slot-num {
+  font-family: var(--font-display);
+  font-size: 23px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.slot-badge.maso .slot-num { color: var(--pink-maso); }
+.slot-txt { font-size: 11px; line-height: 1.25; }
+.slot-txt small { color: var(--text-mute); }
+
+/* ===== MAIN SHELL ===== */
+.main-wrap {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 18px 20px 36px;
+}
+
+.view-panel { display: none; }
+.view-panel.active { display: block; }
+
+/* ===== BOSS GUIDE LAYOUT ===== */
+.guide-shell {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+/* Left Boss Checklist Sidebar */
+.checklist-panel {
+  position: sticky;
+  top: 86px;
+  max-height: calc(100vh - 102px);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel-bg);
+  border: 2px solid var(--slot-border);
+  border-radius: 10px;
+  box-shadow: var(--terraria-panel);
+  overflow: hidden;
+}
+
+.checklist-top {
+  padding: 12px 14px;
+  background: linear-gradient(180deg, #1b2847, #121a30);
+  border-bottom: 2px solid var(--slot-border);
+}
+
+.checklist-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.checklist-title {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  color: var(--gold);
+}
+
+.checklist-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--cyan-et);
+}
+
+.progress-track {
+  height: 8px;
+  background: #0a0f1f;
+  border: 1px solid var(--slot-border);
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 9px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan-et), var(--gold));
+  transition: width 0.25s ease;
+}
+
+.era-chips {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.era-chip {
+  padding: 3px 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 4px;
+  border: 1px solid var(--slot-border);
+  background: #0f1629;
+  color: var(--text-soft);
+  cursor: pointer;
+}
+
+.era-chip.active {
+  background: var(--slot-bg);
+  border-color: var(--gold);
+  color: #fff;
+}
+
+.mini-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--text-mute);
+  cursor: pointer;
+}
+
+.boss-scroll {
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.era-divider {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  color: var(--gold);
+  padding: 6px 8px 3px;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+
+.boss-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1.5px solid transparent;
+  background: rgba(25, 36, 66, 0.5);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.boss-row:hover {
+  background: var(--slot-bg);
+  border-color: var(--slot-border);
+}
+
+.boss-row.active {
+  background: linear-gradient(90deg, rgba(50, 74, 130, 0.95), rgba(26, 38, 69, 0.9));
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(242, 193, 90, 0.18);
+}
+
+.boss-row.defeated .boss-row-name {
+  text-decoration: line-through;
+  color: var(--text-mute);
+}
+
+.boss-row input[type="checkbox"] {
+  accent-color: var(--emerald);
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+}
+
+.boss-row-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  background: #0d1324;
+  border: 1px solid rgba(108, 142, 214, 0.35);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.boss-row-thumb img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.boss-row-info { min-width: 0; flex: 1; display: flex; flex-direction: column; }
+.boss-row-name { font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.boss-row-meta { font-size: 10px; color: var(--text-mute); display: flex; align-items: center; gap: 5px; }
+
+.mod-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.mod-dot.terraria { background: #5ee69c; }
+.mod-dot.calamity { background: #ff6e4a; }
+.mod-dot.fargo { background: #4ce8f5; }
+
+/* ===== STAGE WORKSPACE (RIGHT) ===== */
+.stage-hero {
+  background: linear-gradient(135deg, rgba(28, 41, 76, 0.96) 0%, rgba(16, 23, 44, 0.96) 62%, rgba(34, 20, 44, 0.94) 100%);
+  border: 2px solid var(--slot-border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: var(--terraria-panel);
+  margin-bottom: 16px;
+}
+
+.boss-portrait {
+  width: 108px;
+  height: 108px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 45%, #2b3f73, #0e1426 78%);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 24px rgba(242, 193, 90, 0.25), inset 0 2px 6px rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.boss-portrait img {
+  max-width: 90px;
+  max-height: 90px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.65));
+}
+
+.stage-hero-info { flex: 1; min-width: 240px; }
+
+.stage-kicker {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  color: var(--cyan-et);
+  margin-bottom: 4px;
+  letter-spacing: 0.04em;
+}
+
+.stage-hero-info h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.meta-badges { display: flex; flex-wrap: wrap; gap: 7px; }
+.m-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 5px;
+  background: rgba(11, 16, 31, 0.72);
+  border: 1px solid var(--slot-border);
+  color: var(--text-soft);
+}
+.m-badge.cal { border-color: var(--calamity); color: #ffb3a1; }
+.m-badge.far { border-color: var(--cyan-et); color: #c4fbff; }
+.m-badge.mini { border-color: var(--gold); color: var(--gold); }
+
+.stage-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.btn-wiki-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  background: linear-gradient(180deg, #354c82, #22325a);
+  border: 2px solid var(--gold);
+  border-radius: 7px;
+  color: #fff2c2;
+  font-weight: 700;
+  font-size: 12.5px;
+  text-decoration: none;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.btn-wiki-link:hover { transform: translateY(-1px); background: linear-gradient(180deg, #4360a3, #2b4070); }
+
+.stage-arrows { display: flex; gap: 6px; }
+.btn-ghost {
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #10172b;
+  border: 1.5px solid var(--slot-border);
+  color: var(--text-soft);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn-ghost:hover:not(:disabled) { border-color: var(--gold); color: #fff; }
+.btn-ghost:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Authentic Terraria Inventory Grid Layout for the Loadout */
+.inv-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.terraria-box {
+  background: var(--panel-bg);
+  border: 2px solid var(--slot-border);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: var(--terraria-panel);
+}
+
+.box-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--gold);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(242, 193, 90, 0.25);
+}
+
+/* Inventory Item Slot Cards */
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.acc-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inv-slot {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: linear-gradient(145deg, var(--slot-bg), var(--slot-bg-dark));
+  border: 2px solid var(--slot-border);
+  box-shadow: var(--terraria-slot);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.inv-slot:hover {
+  transform: translateY(-1px);
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(242, 193, 90, 0.22);
+}
+
+.inv-slot.maso-slot {
+  border-color: var(--pink-maso);
+  background: linear-gradient(135deg, #471c33, #1e2845);
+  box-shadow: 0 0 16px rgba(255, 79, 130, 0.28);
+}
+
+.inv-slot.mod-extra {
+  border-style: dashed;
+  border-color: #6ab7ff;
+}
+
+.slot-sprite {
+  width: 48px;
+  height: 48px;
+  border-radius: 7px;
+  background: radial-gradient(circle, #1d2847, #0b1020);
+  border: 1.5px solid rgba(108, 142, 214, 0.45);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.slot-sprite img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.6));
+}
+
+.sprite-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.slot-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.slot-kind { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-mute); }
+.slot-kind.maso { color: #ff8fb0; }
+.slot-name { font-size: 13px; font-weight: 700; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot-reforge { font-family: var(--font-mono); font-size: 10.5px; color: #ffe699; }
+.slot-sub { font-size: 11px; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Potions & Tactics Row */
+.bottom-stage-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+}
+
+.tactics-list { margin: 0; padding-left: 18px; color: var(--text-soft); font-size: 13.5px; }
+.tactics-list li { margin-bottom: 6px; }
+
+/* ===== ENCYCLOPEDIA / REFORGES / MODS ===== */
+.page-head { margin-bottom: 16px; }
+.page-head h2 { margin: 0 0 6px; font-size: 26px; font-weight: 800; }
+.page-head p { margin: 0; color: var(--text-soft); font-size: 14px; }
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.toolbar input, .toolbar select {
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 2px solid var(--slot-border);
+  background: #0d1324;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+.toolbar input { flex: 1; min-width: 240px; }
+
+.enc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.mods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.mod-card {
+  background: var(--panel-bg);
+  border: 2px solid var(--slot-border);
+  border-radius: 9px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: var(--terraria-panel);
+}
+
+.mod-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.mod-name { font-weight: 700; font-size: 15px; }
+.mod-ver { font-family: var(--font-mono); font-size: 11px; color: var(--gold); }
+.mod-cat { font-size: 10.5px; padding: 2px 7px; border-radius: 4px; background: var(--slot-bg); border: 1px solid var(--slot-border); color: var(--text-soft); }
+.mod-desc { font-size: 12.5px; color: var(--text-soft); flex: 1; }
+.mod-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.mod-links a { font-size: 11.5px; color: var(--cyan-et); text-decoration: none; padding: 4px 8px; border-radius: 5px; border: 1px solid rgba(76,232,245,0.35); background: rgba(76,232,245,0.08); }
+.mod-links a:hover { background: rgba(76,232,245,0.2); }
+
+.wiki-table-wrap {
+  background: var(--panel-bg);
+  border: 2px solid var(--slot-border);
+  border-radius: 10px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+  box-shadow: var(--terraria-panel);
+}
+
+.wiki-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.wiki-table th, .wiki-table td { padding: 11px 14px; border-bottom: 1px solid rgba(61, 86, 145, 0.35); text-align: left; }
+.wiki-table th { background: #0f162a; color: var(--gold); font-family: var(--font-display); font-size: 10.5px; }
+
+/* ===== FULL WIKI ITEM MODAL (TWO-COLUMN TERRARIA WIKI STYLE) ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 16, 0.84);
+  backdrop-filter: blur(5px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 120;
+}
+
+.wiki-modal {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #18223d, #0f1629);
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.85);
+}
+
+.modal-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  border: 1.5px solid var(--slot-border);
+  background: var(--slot-bg);
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+}
+.modal-x:hover { border-color: var(--gold); }
+
+.wiki-article {
+  display: grid;
+  grid-template-columns: 1fr 290px;
+  gap: 22px;
+  align-items: start;
+}
+
+.wiki-article-main h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.wiki-section { margin-top: 18px; }
+.wiki-section h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  color: var(--gold);
+  border-bottom: 1px solid rgba(242,193,90,0.28);
+  padding-bottom: 4px;
+}
+.wiki-section p { margin: 0 0 8px; font-size: 14px; color: var(--text-soft); }
+.wiki-section ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--text-soft); }
+.wiki-section li { margin-bottom: 4px; }
+
+.wiki-infobox {
+  background: #0d1324;
+  border: 2px solid var(--slot-border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.infobox-head {
+  padding: 10px 12px;
+  text-align: center;
+  background: #17223e;
+  border-bottom: 1px solid var(--slot-border);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.infobox-sprite {
+  padding: 18px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle, #22325a, #0d1324);
+  border-bottom: 1px solid var(--slot-border);
+}
+
+.infobox-sprite img {
+  max-width: 88px;
+  max-height: 88px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.75));
+}
+
+.infobox-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.infobox-table td { padding: 7px 10px; border-bottom: 1px solid rgba(61, 86, 145, 0.28); }
+.infobox-table td:first-child { color: var(--text-mute); font-weight: 600; width: 42%; }
+.infobox-table td:last-child { font-family: var(--font-mono); color: #fff; text-align: right; }
+
+.infobox-cta { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+.infobox-cta .btn-wiki-link { justify-content: center; width: 100%; }
+
+/* Footer */
+.site-footer {
+  border-top: 2px solid var(--slot-border);
+  background: #0a0f1e;
+  padding: 16px 20px;
+  font-size: 12.5px;
+  color: var(--text-mute);
+}
+.footer-inner {
+  max-width: 1520px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.footer-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.footer-links a { color: var(--cyan-et); text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+
+.hidden { display: none !important; }
+
+/* Rarity Helpers */
+.r-white { color: var(--r-white); }
+.r-blue { color: var(--r-blue); }
+.r-green { color: var(--r-green); }
+.r-orange { color: var(--r-orange); }
+.r-lightred { color: var(--r-lightred); }
+.r-pink { color: var(--r-pink); }
+.r-lightpurple { color: var(--r-lightpurple); }
+.r-lime { color: var(--r-lime); }
+.r-yellow { color: var(--r-yellow); }
+.r-cyan { color: var(--r-cyan); }
+.r-red { color: var(--r-red); }
+.r-purple { color: var(--r-purple); }
+.r-turquoise { color: var(--r-turquoise); }
+.r-gold { color: var(--r-gold); }
+.r-calamity { color: var(--r-calamity); }
+.r-rainbow { color: var(--r-rainbow); }
+
+@media (max-width: 1080px) {
+  .guide-shell { grid-template-columns: 1fr; }
+  .checklist-panel { position: static; max-height: 300px; }
+  .inv-layout, .bottom-stage-grid, .wiki-article { grid-template-columns: 1fr; }
+  .slot-badge { margin-left: 0; }
+}

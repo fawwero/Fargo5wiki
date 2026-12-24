@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fargo5.wiki — Энциклопедия и поэтапный гайд (Fargo's Souls 2.0 + Calamity DLC)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="sky-stars" aria-hidden="true"></div>
+  <div class="sky-glow" aria-hidden="true"></div>
+
+  <!-- Top App Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#guide" class="brand" data-tab="guide">
+        <div class="brand-crest" aria-hidden="true">✦</div>
+        <div>
+          <span class="brand-title">Fargo5<span>.wiki</span></span>
+          <span class="brand-meta">Souls v2.0.0.6 • Calamity v2.2.4 • DLC v1.3</span>
+        </div>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Навигация">
+        <button class="nav-tab active" data-tab="guide">Журнал боссов</button>
+        <button class="nav-tab" data-tab="items">Энциклопедия</button>
+        <button class="nav-tab" data-tab="reforges">Перековки и Чары</button>
+        <button class="nav-tab" data-tab="mods">Сборка (39 модов)</button>
+      </nav>
+
+      <div class="global-search">
+        <input id="globalSearch" type="search" placeholder="Поиск босса, брони, оружия..." autocomplete="off" />
+        <div id="searchResults" class="search-panel hidden"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Difficulty & Class Switcher -->
+  <section class="switcher-bar" aria-label="Выбор сложности и класса">
+    <div class="switcher-inner">
+      <div class="sw-group">
+        <span class="sw-label">Сложность</span>
+        <div class="sw-pills" id="difficultyPills">
+          <button class="sw-pill" data-diff="classic">Классика</button>
+          <button class="sw-pill" data-diff="expert">Эксперт</button>
+          <button class="sw-pill" data-diff="master">Мастер</button>
+          <button class="sw-pill et active" data-diff="eternity">Вечность</button>
+          <button class="sw-pill et" data-diff="eternity-rev">Вечность–Месть</button>
+          <button class="sw-pill maso" data-diff="masochist">Мазохист (+1 слот)</button>
+          <button class="sw-pill maso" data-diff="masochist-death">Мазохист–Смерть (+1 слот)</button>
+        </div>
+      </div>
+
+      <div class="sw-group">
+        <span class="sw-label">Класс</span>
+        <div class="sw-pills" id="classPills">
+          <button class="sw-pill" data-cls="melee">⚔ Воин</button>
+          <button class="sw-pill" data-cls="ranged">🏹 Стрелок</button>
+          <button class="sw-pill" data-cls="mage">✨ Маг</button>
+          <button class="sw-pill active" data-cls="summoner">👁 Призыватель</button>
+          <button class="sw-pill" data-cls="rogue">🗡 Разбойник</button>
+          <button class="sw-pill" data-cls="thrower">✦ Метатель</button>
+        </div>
+      </div>
+
+      <div class="slot-badge" id="slotBadge">
+        <span class="slot-num">7</span>
+        <span class="slot-txt">слотов акс.<br/><small>+ крылья + обувь</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="main-wrap">
+    <!-- TAB 1: BOSS GUIDE -->
+    <section id="view-guide" class="view-panel active">
+      <div class="guide-shell">
+        <aside class="checklist-panel">
+          <div class="checklist-top">
+            <div class="checklist-title-row">
+              <span class="checklist-title">ЖУРНАЛ БОССОВ</span>
+              <span class="checklist-count" id="progressCount">0 / 69</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="era-chips" id="eraChips">
+              <button class="era-chip active" data-era="all">Все</button>
+              <button class="era-chip" data-era="pre-hm">Пре-HM</button>
+              <button class="era-chip" data-era="hm">HM</button>
+              <button class="era-chip" data-era="post-ml">Пост-ML</button>
+              <button class="era-chip" data-era="endgame">Эндгейм</button>
+            </div>
+            <label class="mini-toggle">
+              <input type="checkbox" id="toggleMini" checked />
+              <span>Показывать мини-боссов</span>
+            </label>
+          </div>
+          <div class="boss-scroll" id="bossList"></div>
+        </aside>
+
+        <div id="stageWorkspace"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ENCYCLOPEDIA -->
+    <section id="view-items" class="view-panel">
+      <div class="page-head">
+        <h2>Энциклопедия предметов</h2>
+        <p>Подробная база оружия, брони, аксессуаров, зачарований Fargo's Souls и зелий AlchemistNPC. Каждый предмет открывает подробную wiki-статью и ведёт на свою собственную страницу на оригинальной вики.</p>
+      </div>
+      <div class="toolbar">
+        <input id="itemSearch" type="search" placeholder="Поиск по названию, статам, крафту или описанию..." />
+        <select id="itemTypeFilter">
+          <option value="all">Все типы</option>
+          <option value="weapon">Оружие</option>
+          <option value="armor">Броня</option>
+          <option value="accessory">Аксессуары</option>
+          <option value="enchantment">Зачарования / Силы / Души</option>
+          <option value="potion">Зелья и баффы</option>
+        </select>
+        <select id="itemModFilter">
+          <option value="all">Все моды</option>
+          <option value="Terraria">Terraria</option>
+          <option value="Fargo's Souls">Fargo's Souls</option>
+          <option value="Calamity Mod">Calamity Mod</option>
+          <option value="AlchemistNPC">AlchemistNPC</option>
+        </select>
+        <select id="itemClassFilter">
+          <option value="all">Все классы</option>
+          <option value="melee">Воин</option>
+          <option value="ranged">Стрелок</option>
+          <option value="mage">Маг</option>
+          <option value="summoner">Призыватель</option>
+          <option value="rogue">Разбойник</option>
+          <option value="thrower">Метатель</option>
+          <option value="any">Универсальный</option>
+        </select>
+      </div>
+      <div class="enc-grid" id="encGrid"></div>
+    </section>
+
+    <!-- TAB 3: REFORGES & ENCHANTMENTS -->
+    <section id="view-reforges" class="view-panel">
+      <div class="page-head">
+        <h2>Перековки (Зачарования) и механика слотов</h2>
+        <p>Полная таблица лучших модификаторов Гоблина-инженера под каждый класс, сложность и ключевые Зачарования Fargo's Souls 2.0.</p>
+      </div>
+      <div id="reforgesView"></div>
+    </section>
+
+    <!-- TAB 4: MODS -->
+    <section id="view-mods" class="view-panel">
+      <div class="page-head">
+        <h2>Сборка модов (39 модов)</h2>
+        <p>Все моды из вашей сборки с версиями, ролью и официальными ссылками на вики, Steam Workshop и GitHub.</p>
+      </div>
+      <div class="toolbar">
+        <input id="modSearch" type="search" placeholder="Поиск мода..." />
+        <select id="modCatFilter">
+          <option value="all">Все категории</option>
+          <option value="Контент">Контентные моды</option>
+          <option value="QoL">Удобство (QoL)</option>
+          <option value="Визуал и звук">Визуал и звук</option>
+          <option value="Библиотека">Библиотеки</option>
+        </select>
+      </div>
+      <div class="mods-grid" id="modsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>Fargo5.wiki</strong> — Terraria-справочник для Fargo's Souls v2.0.0.6 + Calamity Mod v2.2.4 + DLC v1.3</div>
+      <div class="footer-links">
+        <a href="https://fargosmods.wiki.gg" target="_blank" rel="noopener">Fargo's Mods Wiki</a>
+        <a href="https://calamitymod.wiki.gg" target="_blank" rel="noopener">Calamity Mod Wiki</a>
+        <a href="https://alchemistnpc.fandom.com/wiki/Home" target="_blank" rel="noopener">AlchemistNPC Wiki</a>
+        <a href="https://terrariamods.fandom.com/wiki/Terraria_Mods_Wiki:Magic_Storage" target="_blank" rel="noopener">Magic Storage Wiki</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Two-Column Terraria Wiki Item Modal -->
+  <div id="itemModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="wiki-modal">
+      <button class="modal-x" id="modalClose" aria-label="Закрыть">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data-mods.js"></script>
+  <script src="js/data-items.js"></script>
+  <script src="js/data-bosses.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
